@@ -143,8 +143,8 @@ impl Renderer {
                 }
             ",
 
-            fragment: include_str!("fragment.glsl"),
-        },)
+            fragment: include_str!("fragment.glsl")
+        })
         .unwrap();
 
         let indices =
@@ -174,7 +174,8 @@ impl Renderer {
     }
 
     fn update_displayed(&mut self, content: &GuiContent) {
-        use {DisplayedContent as DC, GuiContent as GC};
+        use DisplayedContent as DC;
+        use GuiContent as GC;
 
         if let Some(id) = self.preload_id.take() {
             id.remove();

@@ -75,7 +75,7 @@ impl Gui {
 
 
         let g = self.clone();
-        scroll.connect_scroll(move |_e, x, y| {
+        scroll.connect_scroll(move |e, x, y| {
             // GTK continuous scrolling start/end is weird.
             // Detect when this is extremely likely to be a discrete device.
             if g.pad_scrolling.get() && x.fract() == 0.0 && y.fract() == 0.0 {
@@ -87,6 +87,10 @@ impl Gui {
 
             if g.pad_scrolling.get() {
                 g.pad_scroll(x, y);
+            } else if let Some(ev) = e.current_event()
+                && ev.modifier_state().contains(ModifierType::SHIFT_MASK)
+            {
+                g.discrete_scroll(y, x);
             } else {
                 g.discrete_scroll(x, y);
             }
