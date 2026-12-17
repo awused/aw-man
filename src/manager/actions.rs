@@ -536,9 +536,7 @@ async fn execute(
         output = &mut fut => output,
         _ = closing::closed_fut() => {
             info!("Waiting to exit for up to 60 seconds until external command completes: {cmdstr}");
-            if gui_chan.is_some() {
-                drop(tokio::time::timeout(Duration::from_secs(60), fut).await);
-            }
+            drop(tokio::time::timeout(Duration::from_secs(60), fut).await);
             info!("Command blocking exit completed or killed: {cmdstr}");
             return;
         },
